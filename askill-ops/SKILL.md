@@ -10,7 +10,7 @@ description: |
   sync, install, check, audit, fix, or troubleshoot their skills, or
   mentions askill, skill sync across products, or a skill missing in some
   agent.
-version: 1.1.0
+version: 1.2.0
 description_zh: |
   驱动 askill CLI（agent-skill-manager）跨 15 个国产 AI Agent 产品管理技能：
   诊断机器健康、查看状态、定向或全量同步中央仓库、从 GitHub/本地目录/
@@ -40,25 +40,31 @@ every product directory is a link to it.
 
 ```bash
 askill doctor [--json]       # machine health: git/proxy/central/broken links/settings locks
+askill doctor --fix          # print a repair plan (dry-run); --apply executes only sync / sync --gc
 askill status [skill]        # which products have which skill (json: --json)
 askill sync [skill] [--force]  # distribute central -> all products
 askill sync [skill] --only autoclaw2 kimi  # targeted: only these products
 askill sync --gc             # remove product-side dead links (targets gone)
 askill list                  # what is in the central repo
-askill products              # where each product's skills dir is
+askill products [--json --paths]  # where each product's skills dir is (--paths: full portable declaration)
 askill install <source>      # local path / GitHub URL / owner/repo@skill / .zip
 askill install --manifest <path>  # align central to a team manifest
-askill bundle [--output <p>] # export the manifest for teammates
-askill verify [skill]        # agentskills.io spec + per-product frontmatter
+askill bundle [--external-only]  # export the manifest for teammates (--external-only: keep locally authored skills out of remote reinstalls)
+askill verify [skill] [--format github]  # agentskills.io spec + per-product frontmatter (github: CI annotations)
 askill audit [skill]         # security scan (injection / dangerous code / secrets)
+askill audit --overlap       # deterministic duplicate-description ranking (lexical, no LLM)
 askill audit --residency     # attention-budget: context cost of every description
+askill audit --format github --fail-on D,F  # CI annotations with grade-gated exit code
 askill drift [product]       # product-side skills that forked from central
+askill adopt [platform_short] [skill]  # import a product-side real directory into central (backs up)
+askill adopt --undo <skill>  # undo one auto-adopted skill (prints the plan and confirms)
 askill update [--check]      # pull updates for git-tracked skills (auto-snapshot)
 askill rollback <skill>      # restore the pre-update snapshot (one-step undo)
 askill get <source>          # preview SKILL.md without installing (also local dirs)
 askill pack <skill>          # zip for upload-only products (DuMate)
 askill remove <skill>        # DESTRUCTIVE - see safety rules
 askill watch                 # blocking loop; auto-sync on every save
+askill watch --auto-adopt    # watch + import new product-side skills into central (2s budget, ledger, never overwrites)
 ```
 
 ## Recipes
@@ -66,7 +72,8 @@ askill watch                 # blocking loop; auto-sync on every save
 **User says "my skills are out of sync"**: run `askill status`, report the
 summary, then `askill sync`. If output shows `SKIP conflict`, do NOT pass
 `--force` - a real directory with different content exists in that product;
-report it and suggest `askill adopt` to bring the changes into central first.
+report it and suggest `askill adopt` to bring the changes into central first
+(a botched adoption can be undone with `askill adopt --undo <skill>`).
 
 **User says "install <name>"**: `askill install owner/repo@skill` (or the
 GitHub URL). The install runs a spec + security check automatically; if it
