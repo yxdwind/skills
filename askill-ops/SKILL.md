@@ -10,7 +10,7 @@ description: |
   sync, install, check, audit, fix, or troubleshoot their skills, or
   mentions askill, skill sync across products, or a skill missing in some
   agent.
-version: 1.2.0
+version: 1.3.0
 description_zh: |
   驱动 askill CLI（agent-skill-manager）跨 15 个国产 AI Agent 产品管理技能：
   诊断机器健康、查看状态、定向或全量同步中央仓库、从 GitHub/本地目录/
@@ -60,6 +60,7 @@ askill adopt [platform_short] [skill]  # import a product-side real directory in
 askill adopt --undo <skill>  # undo one auto-adopted skill (prints the plan and confirms)
 askill update [--check]      # pull updates for git-tracked skills (auto-snapshot)
 askill rollback <skill>      # restore the pre-update snapshot (one-step undo)
+askill upgrade [--check]     # upgrade the askill CLI itself from PyPI (editable -> git pull hint; pip does the replacement)
 askill get <source>          # preview SKILL.md without installing (also local dirs)
 askill pack <skill>          # zip for upload-only products (DuMate)
 askill remove <skill>        # DESTRUCTIVE - see safety rules
