@@ -10,9 +10,9 @@ description: |
   sync, install, check, audit, fix, or troubleshoot their skills, or
   mentions askill, skill sync across products, or a skill missing in some
   agent.
-version: 1.3.0
+version: 1.4.0
 description_zh: |
-  驱动 askill CLI（agent-skill-manager）跨 15 个国产 AI Agent 产品管理技能：
+  驱动 askill CLI（agent-skill-manager）跨 14 个国产 AI Agent 产品管理技能：
   诊断机器健康、查看状态、定向或全量同步中央仓库、从 GitHub/本地目录/
   skills.sh/归档/团队 manifest 安装技能、回滚失败更新、跑安全与注意力
   预算审计、为仅支持上传的产品打包、清理死链。当用户要求同步、安装、检查、
@@ -23,17 +23,19 @@ description_zh: |
 # askill Ops
 
 Drive the `askill` CLI (from [agent-skill-manager](https://github.com/yxdwind/agent-skill-manager),
-`pip install cn-skill-sync`) to manage skills across 15 Chinese AI agent
+`pip install cn-skill-sync`) to manage skills across 14 Chinese AI agent
 products. The model: `~/.agents/skills/` is the single source of truth;
 every product directory is a link to it.
 
 ## Mental model
 
 - **Central repo**: `~/.agents/skills/` - the only real copy lives here.
-- **Products**: AutoClaw2 / Kimi / MiniMax / WorkBuddy / Trae / Trae CN /
-  TRAE SOLO / DuMate / CodeBuddy / Comate / Qoder CN / Qoder CN IDE /
-  QwenWork / DoubaoWork / ZCode. Each has its own directory (or shares one,
+- **Products**: AutoClaw2 / Kimi Code CLI / MiniMax Code / WorkBuddy / Trae /
+  Trae CN / DuMate / CodeBuddy / Comate / Qoder CN / QwenWork (千问办公) /
+  Qwen Code / DoubaoWork / ZCode. Each has its own directory (or shares one,
   or scans central natively, or imports zips - see `askill products`).
+  TRAE SOLO and Qoder CN IDE were removed 2026-12 (merged/alias of Trae CN
+  and Qoder CN); Qwen Code was added 2026-12.
 - **Sync**: links, not copies. Editing central updates every product.
 
 ## Core commands
