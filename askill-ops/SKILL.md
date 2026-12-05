@@ -1,7 +1,7 @@
 ---
 name: askill-ops
 description: |
-  Drive the askill CLI (agent-skill-manager) to manage skills across 15
+  Drive the skillshuttle CLI (askill alias) to manage skills across 14
   Chinese AI agent products: diagnose machine health, check status, sync
   (all or targeted products) the central repo, install skills from GitHub,
   local dirs, skills.sh, archives or a team manifest, roll back bad
@@ -10,9 +10,9 @@ description: |
   sync, install, check, audit, fix, or troubleshoot their skills, or
   mentions askill, skill sync across products, or a skill missing in some
   agent.
-version: 1.4.0
+version: 1.5.0
 description_zh: |
-  驱动 askill CLI（agent-skill-manager）跨 14 个国产 AI Agent 产品管理技能：
+  驱动 skillshuttle CLI（别名 askill）跨 14 个国产 AI Agent 产品管理技能：
   诊断机器健康、查看状态、定向或全量同步中央仓库、从 GitHub/本地目录/
   skills.sh/归档/团队 manifest 安装技能、回滚失败更新、跑安全与注意力
   预算审计、为仅支持上传的产品打包、清理死链。当用户要求同步、安装、检查、
@@ -22,8 +22,10 @@ description_zh: |
 
 # askill Ops
 
-Drive the `askill` CLI (from [agent-skill-manager](https://github.com/yxdwind/agent-skill-manager),
-`pip install cn-skill-sync`) to manage skills across 14 Chinese AI agent
+Drive the `skillshuttle` CLI (from [skillshuttle](https://github.com/yxdwind/skillshuttle),
+`pip install skillshuttle`; v1.0.0 unified the names - formerly the repo
+agent-skill-manager / the PyPI package cn-skill-sync) or its permanent
+`askill` alias to manage skills across 14 Chinese AI agent
 products. The model: `~/.agents/skills/` is the single source of truth;
 every product directory is a link to it.
 
